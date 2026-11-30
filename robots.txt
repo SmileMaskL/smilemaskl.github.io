@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
+Disallow: /Log/
+Disallow: /threads-callback/
 
+# 검색엔진은 도메인 루트의 이 robots.txt만 읽는다.
+# 하위 프로젝트(/benefit-hunter/ 등)의 robots.txt·sitemap은 자동으로 발견되지 않으므로
+# 같은 도메인에서 공개 중인 모든 프로젝트의 sitemap을 여기에 등록한다.
 Sitemap: https://smilemaskl.github.io/sitemap.xml
+Sitemap: https://smilemaskl.github.io/benefit-hunter/sitemap.xml
+Sitemap: https://smilemaskl.github.io/emergency-qr/sitemap.xml
+Sitemap: https://smilemaskl.github.io/PulseGuard/sitemap.xml
+Sitemap: https://smilemaskl.github.io/pixelbatch/sitemap.xml
+Sitemap: https://smilemaskl.github.io/ai-trend-factory-showcase/sitemap.xml
