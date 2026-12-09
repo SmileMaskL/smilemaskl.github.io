@@ -1,0 +1,10 @@
+# GitHub Pages(Jekyll) 빌드 설정
+# 아래 파일·폴더는 저장소에는 남지만 사이트(smilemaskl.github.io)에는 공개되지 않습니다.
+# 애드센스·검색엔진이 내부용 로그나 작업 메모를 "가치 없는 페이지"로 보지 않도록 제외합니다.
+exclude:
+  - Log
+  - scripts
+  - README.md
+  - 수정가이드.txt
+  - package.json
+  - package-lock.json

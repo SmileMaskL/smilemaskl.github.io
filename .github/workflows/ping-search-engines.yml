@@ -41,7 +41,16 @@ jobs:
               "${SITE_URL}/retirement.html",
               "${SITE_URL}/parental.html",
               "${SITE_URL}/propertyTax.html",
-              "${SITE_URL}/privacy.html"
+              "${SITE_URL}/privacy.html",
+              "${SITE_URL}/guide/",
+              "${SITE_URL}/guide/salary-table-2026.html",
+              "${SITE_URL}/guide/insurance-2026.html",
+              "${SITE_URL}/guide/severance-pay-guide.html",
+              "${SITE_URL}/guide/retirement-pension-db-dc-irp.html",
+              "${SITE_URL}/guide/parental-leave-2026.html",
+              "${SITE_URL}/guide/property-tax-guide.html",
+              "${SITE_URL}/guide/minimum-wage-2026.html",
+              "${SITE_URL}/guide/year-end-tax-basics.html"
             ]
           }
           EOF
