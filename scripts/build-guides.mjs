@@ -147,6 +147,7 @@ ${related.map((r) => `        <li><a href="/guide/${r.slug}.html">${esc(r.title)
     </div>`
     : ""
 }
+    <p class="post-cta-sub">지금 신청할 수 있는 정부·지자체 지원금은 <a href="/benefit-hunter/">지원금헌터</a>에서 매일 새로 정리합니다.</p>
   </article>
 ${AD}
 </main>
