@@ -196,7 +196,6 @@ ${ps
   )
   .join("\n")}
   </div>
-${AD}
 </main>
 ` +
     FOOT
