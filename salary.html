@@ -92,17 +92,22 @@
   </div> -->
 
   <div class="trust-badge">
-    <span class="pulse-dot"></span> 하루 3번 정부 공식 자료를 자동으로 확인합니다 · 최근 확인: <span class="js-last-verified">확인 중...</span>
+    <span class="pulse-dot"></span> 요율 자료에 기록된 마지막 확인일 <span class="js-last-verified">확인 중...</span>
   </div>
 
   <figure class="example-figure">
     <img src="images/salary-example.png" alt="연봉 4,000만원 입력 시 예상 월 실수령액 약 2,970,000원, 국민연금·건강보험·고용보험·소득세 공제 내역 예시" width="900" height="480" loading="lazy" />
-    <figcaption>예시 결과 화면 (연봉 4,000만원 기준) — 실제 값은 위 계산기에 직접 입력해 확인하세요.</figcaption>
+    <figcaption>예시 결과 화면 (연봉 4,000만원 기준) — 아래 계산기에 직접 입력하거나 <a href="#worked-example">단계별 예시</a>를 확인하세요.</figcaption>
   </figure>
 
   <div class="card">
     <div id="rememberedHint" class="remembered-hint">💾 지난번 입력하신 값을 불러왔어요</div>
-    <form id="calcForm">
+    <form id="calcForm" autocomplete="off" data-tool="salary">
+      <div class="field">
+        <label><input type="checkbox" id="remember-choice" style="width:auto" checked /> 이 브라우저에서 마지막 입력값 기억하기</label>
+        <div class="hint">공용 기기에서는 체크를 해제하세요. <button type="button" id="forget-values">저장값 지우기</button></div>
+        <div role="status" id="storage-status" class="hint"></div>
+      </div>
       <div class="field">
         <label for="salary">연봉 (세전, 만원 단위)</label>
         <div class="input-wrap">
@@ -122,7 +127,7 @@
             <option value="5">5명</option>
           </select>
         </div>
-        <div class="hint">부양가족이 많을수록 공제액이 늘어 실수령액이 소폭 증가합니다.</div>
+        <div class="hint">본인도 한 명으로 셉니다. 인적공제에 따라 세금 추정액이 달라질 수 있습니다.</div>
       </div>
 
       <div class="field">
@@ -229,6 +234,16 @@
   </div> -->
 
 
+  <article class="guide-article" id="worked-example" style="scroll-margin-top:100px">
+    <h2>연봉 4,200만 원과 월급명세서 대조하기</h2>
+    <p>세전 연봉 4,200만 원에 매달 받는 비과세 수당 20만 원이 포함됐다고 가정합니다. 본인 한 명을 선택하면 월 급여는 350만 원, 여기서 비과세 수당을 뺀 금액은 330만 원입니다. 20만 원을 연봉에 또 더하면 같은 수당을 두 번 셉니다.</p>
+    <p>이 조건에서 계산기는 월 보험료 합계 320,674원, 소득세와 지방소득세 합계 138,608원을 차감해 <strong>월 3,040,718원</strong>으로 추정합니다. 본인 포함 인원만 2명으로 바꾸면 월 추정액은 3,061,343원으로 20,625원 늘어납니다. 차이가 생긴 항목은 세금입니다.</p>
+    <p>상여가 특정 달에 몰린다면 <a href="pay-compare.html">월별 급여 비교표</a>에서 평소 급여와 연평균을 먼저 구분하세요. 명세서의 소득세와 차이가 있으면 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7862&amp;mi=6426">국세청 근로소득 간이세액표 안내</a>에서 가족 수와 원천징수 조건을 대조하세요.</p>
+    <p>2026년 12월 21일 계산식으로 대조한 예시입니다.</p>
+    <button type="button" class="btn-secondary" id="load-example" data-values="{&quot;salary&quot;: &quot;4200&quot;, &quot;dependents&quot;: &quot;1&quot;, &quot;nonTaxable&quot;: &quot;20&quot;}">예시로 입력칸 채우기</button>
+    <p class="hint">입력 중인 값이 예시로 바뀝니다. 예시를 불러오면 저장 선택이 해제됩니다.</p>
+  </article>
+
   <article class="guide-article">
     <h2>연봉 실수령액, 이렇게 계산됩니다</h2>
 <p>연봉은 회사가 1년 동안 지급하기로 한 세전 총액이고, 실제로 통장에 들어오는 돈은 여기서 4대보험과 세금을 뺀 금액입니다. 이 계산기는 입력한 연봉을 12개월로 나눈 월 급여에서 국민연금, 건강보험, 장기요양보험, 고용보험, 소득세, 지방소득세를 차례로 공제해 월 실수령액을 보여줍니다.</p>
@@ -264,7 +279,7 @@
   </div>
 
   <div class="notice">
-    ※ 본 계산기는 매년 자동으로 확인·반영되는 최신 4대보험 요율과 소득세 간이 추정 공식을
+    ※ 본 계산기는 사이트에 등록된 2026년 보험료율과 소득세 간이 추정 공식을
     사용합니다. 실제 회사 원천징수액은 국세청 근로소득 간이세액표 및 개인별 공제 항목
     (부양가족 상세, 보험료 상한 변경 등)에 따라 달라질 수 있습니다.
     <ul>
@@ -278,17 +293,16 @@
   <details class="calc-basis">
     <summary>📖 이 계산은 어떻게 나온 건가요? (계산 근거 보기)</summary>
     <div class="calc-basis-content">
-      <p>사람이 값을 입력하는 게 아니라, 프로그램이 아래 정부 공식 페이지 원문을
-      하루 3번 직접 읽어와서 자동으로 검증한 뒤 반영합니다.</p>
+      <p><a href="data/rates.json">요율 자료</a>의 확인일과 적용 기간을 함께 보세요. 점검이 늦어지면 변경 사항이 아직 반영되지 않았을 수 있습니다. 이 계산기는 연간 세액을 추정해 월 단위로 나누므로 급여명세서의 원천징수액과 차이가 날 수 있습니다.</p>
       <ul>
         <li>국민연금 보험료율 및 인상 스케줄 — <a href="https://www.nps.or.kr" target="_blank" rel="noopener">국민연금공단</a> (2025.3 국민연금법 개정)</li>
         <li>국민연금 기준소득월액 상/하한액 — <a href="https://www.nps.or.kr" target="_blank" rel="noopener">국민연금공단</a></li>
         <li>건강보험료율 · 장기요양보험료율 — <a href="https://www.mohw.go.kr" target="_blank" rel="noopener">보건복지부</a></li>
         <li>고용보험료율(근로자 부담) — <a href="https://www.4insure.or.kr" target="_blank" rel="noopener">4대사회보험 정보연계센터</a></li>
         <li>종합소득세 세율표(소득세법 제55조) · 근로소득공제(제47조) · 근로소득세액공제(제59조)
-            — <a href="https://casenote.kr/법령/소득세법" target="_blank" rel="noopener">국가법령정보센터 법령 원문</a></li>
+            — <a href="https://casenote.kr/법령/소득세법" target="_blank" rel="noopener">케이스노트 소득세법 조문</a></li>
       </ul>
-      <p class="calc-basis-updated">🔄 마지막 자동 확인: <strong class="js-last-verified">확인 중...</strong></p>
+      <p class="calc-basis-updated">요율 자료의 마지막 확인일 <strong class="js-last-verified">확인 중...</strong></p>
     </div>
   </details>
 
@@ -299,7 +313,7 @@
   </details>
   <details class="calc-basis">
     <summary>같은 연봉인데 회사마다 실수령액이 다른 이유는?</summary>
-    <div class="calc-basis-content"><p>부양가족 수, 식대·차량유지비 같은 비과세 항목 반영 여부, 연말정산 방식 차이 때문입니다. 이 계산기는 부양가족 1인(본인) 기준 표준 공제만 반영한 추정치입니다.</p></div>
+    <div class="calc-basis-content"><p>부양가족 수, 식대·차량유지비 같은 비과세 항목 반영 여부, 연말정산 방식 차이 때문입니다. 본인 포함 인원과 월 비과세액은 입력값에 따라 달라지며, 상여가 집중된 달도 연간 합계를 12개월로 나눠 추정합니다.</p></div>
   </details>
   <details class="calc-basis">
     <summary>4대보험은 왜 떼나요?</summary>
@@ -307,7 +321,7 @@
   </details>
   <details class="calc-basis">
     <summary>이 계산기는 얼마나 정확한가요?</summary>
-    <div class="calc-basis-content"><p>정부 공식 요율을 자동으로 반영하지만, 부양가족 수나 비과세 수당 같은 개인별 공제 항목은 반영하지 않은 표준 추정치입니다. 정확한 금액은 회사 급여담당자나 국세청 근로소득 간이세액표를 통해 확인하시기 바랍니다.</p></div>
+    <div class="calc-basis-content"><p>입력한 부양가족 수와 월 비과세액을 반영합니다. 자녀별 공제나 개별 정산 내역은 반영하지 않습니다. 정확한 금액은 회사 급여담당자나 국세청 근로소득 간이세액표를 통해 확인하시기 바랍니다.</p></div>
   </details>
 
   <div class="related-site-box">
@@ -331,7 +345,7 @@
     { "@type": "Question", "name": "연봉 실수령액이란 무엇인가요?","acceptedAnswer": { "@type": "Answer", "text": "연봉에서 국민연금·건강보험·장기요양보험·고용보험(4대보험) 중 근로자 부담분과 소득세·지방소득세를 뗀 후, 실제로 매달 통장에 들어오는 금액을 말합니다." } },
     { "@type": "Question", "name": "같은 연봉인데 회사마다 실수령액이 다른 이유는?", "acceptedAnswer": { "@type": "Answer", "text": "부양가족 수, 식대·차량유지비 같은 비과세 항목 반영 여부, 연말정산 방식 차이 때문입니다." } },
     { "@type": "Question", "name": "4대보험은 왜 떼나요?", "acceptedAnswer": { "@type": "Answer", "text": "국민연금·건강보험·고용보험·산재보험 중 산재보험은 회사가 전액 부담하고, 나머지 세 가지는 근로자와 회사가 정해진 요율로 나눠 부담합니다." } },
-    { "@type": "Question", "name": "이 계산기는 얼마나 정확한가요?", "acceptedAnswer": { "@type": "Answer", "text": "정부 공식 요율을 자동으로 반영하지만, 부양가족 수나 비과세 수당 같은 개인별 공제 항목은 반영하지 않은 표준 추정치입니다." } }
+    { "@type": "Question", "name": "이 계산기는 얼마나 정확한가요?", "acceptedAnswer": { "@type": "Answer", "text": "입력한 부양가족 수와 월 비과세액을 반영합니다. 자녀별 공제나 개별 정산 내역은 반영하지 않습니다." } }
   ]
 }
 </script>
@@ -342,6 +356,7 @@
 </footer>
 
 <script src="js/common.js"></script>
+<script src="case-tools.js"></script>
 <script src="js/calc.js"></script>
 <script src="js/salary.js"></script>
 </body>

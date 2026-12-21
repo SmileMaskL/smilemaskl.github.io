@@ -93,12 +93,17 @@
 
   <figure class="example-figure">
     <img src="images/parental-example.png" alt="통상임금 월 300만원, 육아휴직 6개월 사용 시 총 예상 육아휴직급여 13,500,000원 계산 예시" width="900" height="480" loading="lazy" />
-    <figcaption>예시 결과 화면 (통상임금 월 300만원 기준) — 실제 값은 위 계산기에 직접 입력해 확인하세요.</figcaption>
+    <figcaption>예시 결과 화면 (통상임금 월 300만원 기준) — 아래 계산기에 직접 입력하거나 <a href="#worked-example">단계별 예시</a>를 확인하세요.</figcaption>
   </figure>
 
   <div class="card">
     <div id="rememberedHint" class="remembered-hint">💾 지난번 입력하신 값을 불러왔어요</div>
-    <form id="calcForm">
+    <form id="calcForm" autocomplete="off" data-tool="parental">
+      <div class="field">
+        <label><input type="checkbox" id="remember-choice" style="width:auto" checked /> 이 브라우저에서 마지막 입력값 기억하기</label>
+        <div class="hint">공용 기기에서는 체크를 해제하세요. <button type="button" id="forget-values">저장값 지우기</button></div>
+        <div role="status" id="storage-status" class="hint"></div>
+      </div>
       <div class="field">
         <label for="monthlyWage">통상임금 (월급, 만원 단위)</label>
         <div class="input-wrap">
@@ -179,6 +184,16 @@
     <div id="coupang-bottom-slot"></div>
   </div> -->
 
+
+  <article class="guide-article" id="worked-example" style="scroll-margin-top:100px">
+    <h2>육아휴직 6개월과 8개월의 차이 구하기</h2>
+    <p>월 통상임금 300만 원으로 일반 육아휴직 8개월을 가정합니다. 첫 3개월은 250만 원씩 750만 원, 다음 3개월은 200만 원씩 600만 원으로 6개월 합계가 1,350만 원입니다.</p>
+    <p>7개월째부터는 이 예시에서 160만 원씩 더해집니다. 8개월 합계는 <strong>1,670만 원</strong>입니다. 6개월에서 두 달 더 쓸 때의 차이는 320만 원입니다. 첫 달 금액을 단순히 8배 한 2,000만 원과는 330만 원 차이가 납니다.</p>
+    <p>이 도구는 일반 급여의 첫 12개월 범위를 다룹니다. 부모가 함께 쓰는 경우, 한부모 특례나 기간 연장 가능성은 <a href="https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000571">고용24 육아휴직급여 안내</a>에서 별도로 확인하세요.</p>
+    <p>2026년 12월 21일 계산식으로 대조한 예시입니다.</p>
+    <button type="button" class="btn-secondary" id="load-example" data-values="{&quot;monthlyWage&quot;: &quot;300&quot;, &quot;months&quot;: &quot;8&quot;}">예시로 입력칸 채우기</button>
+    <p class="hint">입력 중인 값이 예시로 바뀝니다. 예시를 불러오면 저장 선택이 해제됩니다.</p>
+  </article>
 
   <article class="guide-article">
     <h2>육아휴직급여 계산 예시와 신청 팁</h2>
@@ -289,6 +304,7 @@
 </footer>
 
 <script src="js/common.js"></script>
+<script src="case-tools.js"></script>
 <script src="js/parentalLeaveCalc.js"></script>
 <script src="js/parental.js"></script>
 </body>

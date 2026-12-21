@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두 연봉 비교표 | 월급·상여와 성과급 지급률로 비교하기</title>
+<meta name="description" content="두 연봉 제안의 세전 월급과 상여금, 성과급을 분리합니다. 12개월 지급표와 누적 차이, 어느 지급률에서 총액이 같아지는지 확인하세요.">
+<link rel="canonical" href="https://smilemaskl.github.io/pay-compare.html">
+<script src="pay-compare.js" defer></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#142a45;font:1rem/1.7 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,nav,footer{width:min(94%,800px);margin:auto}
+nav,footer,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.1rem;padding:1.05rem 0}
+nav a:first-child{font-weight:800;margin-right:auto;text-decoration:none}
+a{color:#154caf;text-underline-offset:.18em}
+header{background:#123367;color:white;border-radius:20px;padding:clamp(1.1rem,5vw,2.1rem)}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.35;letter-spacing:-.035em}
+h1{font-size:clamp(1.75rem,5vw,2.35rem)}h2{font-size:1.35rem}h3{margin-top:1.4rem}
+p{margin-top:.7rem}
+section,article{background:white;margin-top:1rem;border:1px solid #dbe4ee;border-radius:18px;padding:clamp(.9rem,4vw,1.7rem)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:1rem}
+fieldset{border:1px solid #d5dfea;border-radius:12px;min-width:0;padding:.9rem;margin:0;background:#f8faff}
+legend{color:#154caf;font-weight:bold;font-size:1.2rem}
+label{display:block;font-size:.93rem;font-weight:600;margin:.6rem 0 .18rem}
+input,button{font:inherit;color:inherit;background:white;padding:.45rem .7rem;border:1px solid #8a9cb3;border-radius:.5rem;min-height:44px}
+input{width:100%;text-align:right;accent-color:#154caf}
+button{cursor:pointer;color:#143f83;font-weight:600}button:hover{background:#e3efff}
+:focus-visible{outline:3px solid #1c65cd;outline-offset:3px}
+small{display:block;color:#a31825}[aria-invalid=true]{border:2px solid #ae1930}
+.slider{background:#eaf3ff;border-radius:12px;padding:.6rem 1rem;margin-top:1rem}
+.slider label{display:flex;justify-content:space-between;font-size:1.05rem}
+.table{overflow-x:auto}table{width:100%;font-size:.95rem;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-size:.9rem;margin:.7rem 0;color:#3d5570}
+th,td{text-align:right;padding:.6rem .45rem;border-bottom:1px solid #d5dfea}
+th:first-child{text-align:left}thead,.sum{background:#f1f6ff}
+.sum,#bands,#verdict{font-weight:750;color:#154caf}
+.note{font-size:.9rem;color:#405873}
+@media(max-width:480px){th,td{font-size:.81rem;padding:.5rem .23rem}}
+@media print{nav,footer,button,.actions{display:none}body{background:white}header{background:white;color:black}section,article,fieldset{break-inside:avoid}.table{overflow:visible}}
+</style>
+</head>
+<body>
+<nav aria-label="사이트"><a href="/">SmileMaskL의 계산기</a><a href="salary.html">연봉 실수령액</a><a href="guide/">생활 가이드</a></nav>
+<main>
+<header>
+  <h1>두 연봉 비교표</h1>
+  <p>상여금이 없는 달의 차이와 성과급까지 받은 뒤의 차이를 나란히 봅니다. 모든 금액은 세전 기준입니다.</p>
+</header>
+<noscript><p>입력표는 자바스크립트를 켜면 작동합니다. 아래 두 사례는 직접 계산해 볼 수 있습니다.</p></noscript>
+<div id="tool" hidden>
+  <section>
+    <h2>두 제안서의 금액을 만 원 단위로 넣으세요</h2>
+    <p>매달 같은 월급으로 1월부터 12월까지 근무한다고 가정합니다. 별도 확정 상여는 <strong>한 번에 받는 금액</strong>을 적고, 지급 월은 쉼표로 구분합니다. 상여가 없으면 금액은 0, 지급 월은 빈칸으로 두세요.</p>
+    <p class="note">같은 금액의 상여를 여러 번 받을 때 쓸 수 있습니다. 월급에 포함된 수당은 따로 더하지 마세요. 이 도구는 입력값을 저장하거나 전송하지 않습니다.</p>
+    <div class="actions">
+      <button id="preset-risk">성과급이 있는 경우</button>
+      <button id="preset-equal">연봉이 같은 경우</button>
+      <button id="reset">모두 비우기</button>
+    </div>
+    <div class="pair"><fieldset><legend>A안</legend><label for="a-fixed">고정 월급</label>
+        <input id="a-fixed" type="text" inputmode="decimal" value="350" autocomplete="off" aria-describedby="a-fixed-error">
+        <small id="a-fixed-error"></small>
+<label for="a-extra">별도 확정 상여 1회분</label>
+        <input id="a-extra" type="text" inputmode="decimal" value="0" autocomplete="off" aria-describedby="a-extra-error">
+        <small id="a-extra-error"></small>
+<label for="a-months">상여 지급 월</label>
+        <input id="a-months" type="text" placeholder="6,12" value="" autocomplete="off" aria-describedby="a-months-error">
+        <small id="a-months-error"></small>
+<label for="a-target">연간 목표 성과급</label>
+        <input id="a-target" type="text" inputmode="decimal" value="0" autocomplete="off" aria-describedby="a-target-error">
+        <small id="a-target-error"></small></fieldset><fieldset><legend>B안</legend><label for="b-fixed">고정 월급</label>
+        <input id="b-fixed" type="text" inputmode="decimal" value="320" autocomplete="off" aria-describedby="b-fixed-error">
+        <small id="b-fixed-error"></small>
+<label for="b-extra">별도 확정 상여 1회분</label>
+        <input id="b-extra" type="text" inputmode="decimal" value="150" autocomplete="off" aria-describedby="b-extra-error">
+        <small id="b-extra-error"></small>
+<label for="b-months">상여 지급 월</label>
+        <input id="b-months" type="text" placeholder="6,12" value="6,12" autocomplete="off" aria-describedby="b-months-error">
+        <small id="b-months-error"></small>
+<label for="b-target">연간 목표 성과급</label>
+        <input id="b-target" type="text" inputmode="decimal" value="200" autocomplete="off" aria-describedby="b-target-error">
+        <small id="b-target-error"></small></fieldset></div>
+    <div class="slider">
+      <label for="rate">성과급 지급률 <strong id="percent">50%</strong></label>
+      <input type="range" id="rate" min="0" max="100" step="1" value="50">
+      <p class="note">두 안에 같은 지급률을 적용합니다. 50%는 각 목표액의 절반을 받는다는 가정입니다. 받을 확률을 뜻하지 않습니다.</p>
+    </div>
+    <button id="invalid" hidden>잘못 입력한 항목으로 이동</button>
+  </section>
+  <div id="figures">
+    <section>
+      <h2 id="verdict" aria-live="polite"></h2>
+      <div class="table" tabindex="0" role="region" aria-label="연간 지급액">
+        <table>
+          <caption>연간 세전 합계 · 만 원</caption>
+          <thead><tr><th scope="col">구성</th><th scope="col">A안</th><th scope="col">B안</th><th scope="col">B − A</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">월급과 상여</th><td id="a-sum"></td><td id="b-sum"></td><td id="delta-sum"></td></tr>
+            <tr><th scope="row">성과급</th><td id="a-incentive"></td><td id="b-incentive"></td><td id="delta-incentive"></td></tr>
+            <tr class="sum"><th scope="row">합계</th><td id="a-total"></td><td id="b-total"></td><td id="delta-total"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>B안의 연간 합계가 A안과 같거나 커지는 지급률은 아래와 같습니다.</p>
+      <p id="bands"></p>
+      <p class="note">0%부터 100%까지 1% 단위로 대조합니다. 성과급은 목표액에 지급률을 곱한 뒤 원 단위로 반올림합니다.</p>
+    </section>
+    <section>
+      <h2>매달 받는 금액과 누적 차이</h2>
+      <p>성과급은 지급일을 알 수 없어 연간 합계에만 넣었습니다. 차이가 음수인 달은 B안이 그만큼 적습니다.</p>
+      <div class="table" tabindex="0" role="region" aria-label="월별 지급액">
+        <table>
+          <caption>월급과 확정 상여 · 만 원</caption>
+          <thead><tr><th scope="col">월</th><th scope="col">A안</th><th scope="col">B안</th><th scope="col">B − A</th><th scope="col">누적 차이</th></tr></thead>
+          <tbody id="cashflow"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+<article>
+  <h2>제안서에서 놓치기 쉬운 두 가지</h2>
+  <h3>성과급을 얼마나 받아야 더 많을까요?</h3>
+  <p>A안이 매달 350만 원이라면 연 4,200만 원입니다. B안은 월 320만 원에 6월과 12월 각 150만 원이 확정돼 연 4,140만 원입니다. B안의 목표 성과급만 200만 원일 때, 두 조건 사이의 60만 원을 메우려면 지급률이 60 ÷ 200 = 30%가 돼야 합니다.</p>
+  <p>50%라면 B안은 성과급 100만 원을 포함한 4,240만 원으로 A안보다 40만 원 많습니다. 두 회사의 성과급 산정 기준이 다르면 한쪽 목표액을 조정하거나, 각자 예상한 금액을 넣고 지급률을 100%로 맞춰 비교하세요.</p>
+  <h3>연봉이 같아도 상여 전까지의 차이는 얼마일까요?</h3>
+  <p>A안은 그대로 두고 B안을 월 325만 원, 6월과 12월 각 150만 원, 성과급 0원으로 바꿉니다. 연간 총액은 같지만 5월 말까지 B안의 누적 지급액은 125만 원 적습니다. 6월에는 두 안이 같아지고 11월 말에는 같은 차이가 다시 생깁니다.</p>
+  <p>입사 첫해에는 재직 기간에 따라 지급액이 달라질 수 있습니다. 상여 지급일과 입사일 기준을 확인하세요. 보험료와 세금을 고려한 연평균 월 지급액은 <a href="salary.html#worked-example">연봉 실수령액 예시</a>에서 계산할 수 있습니다.</p>
+  <p class="note">2026년 12월 21일 작성 · 예시 금액은 계산 원리를 보여 주기 위한 가상의 조건입니다.</p>
+</article>
+</main>
+<footer><a href="about.html">계산 기준과 문의</a><a href="privacy.html">개인정보처리방침</a><a href="terms/">이용약관</a></footer>
+</body>
+</html>

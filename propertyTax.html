@@ -93,12 +93,17 @@
 
   <figure class="example-figure">
     <img src="images/propertyTax-example.png" alt="공시가격 5억원, 1세대1주택 특례 적용 시 예상 재산세 합계 약 750,000원 계산 예시" width="900" height="480" loading="lazy" />
-    <figcaption>예시 결과 화면 (공시가격 5억원 기준) — 실제 값은 위 계산기에 직접 입력해 확인하세요.</figcaption>
+    <figcaption>예시 결과 화면 (공시가격 5억원 기준) — 아래 계산기에 직접 입력하거나 <a href="#worked-example">단계별 예시</a>를 확인하세요.</figcaption>
   </figure>
 
   <div class="card">
     <div id="rememberedHint" class="remembered-hint">💾 지난번 입력하신 값을 불러왔어요</div>
-    <form id="calcForm">
+    <form id="calcForm" autocomplete="off" data-tool="propertyTax">
+      <div class="field">
+        <label><input type="checkbox" id="remember-choice" style="width:auto" checked /> 이 브라우저에서 마지막 입력값 기억하기</label>
+        <div class="hint">공용 기기에서는 체크를 해제하세요. <button type="button" id="forget-values">저장값 지우기</button></div>
+        <div role="status" id="storage-status" class="hint"></div>
+      </div>
       <div class="field">
         <label for="officialPrice">주택 공시가격 (만원 단위)</label>
         <div class="input-wrap">
@@ -201,6 +206,16 @@
     <div id="coupang-bottom-slot"></div>
   </div> -->
 
+
+  <article class="guide-article" id="worked-example" style="scroll-margin-top:100px">
+    <h2>같은 집인데 계산 결과가 30만 8천 원 차이 날 때</h2>
+    <p>공시가격 5억 원은 만 원 단위로 50,000을 입력합니다. 1세대 1주택을 선택하면 이 예시에서 계산기의 과세표준은 5억 원 × 44% = 2억 2천만 원입니다.</p>
+    <p>재산세 26만 원과 지방교육세 5만 2천 원의 합은 31만 2천 원입니다. 도시지역분을 포함하면 2억 2천만 원 × 0.14% = 30만 8천 원이 더해져 <strong>합계 62만 원</strong>입니다. 도시지역분 선택을 바꿔 두 결과를 비교해 보세요.</p>
+    <p>주소별 공시가격은 <a href="https://www.realtyprice.kr/notice/town/nfSiteLink.htm">부동산공시가격 알리미</a>에서 확인하고, 고지서에서는 같은 연도와 세목을 맞춰 비교하세요. 대상 여부는 관할 지자체에 확인하세요. 이 도구는 개별 감면이나 이전 연도의 과세 이력을 반영하지 않습니다.</p>
+    <p>2026년 12월 21일 계산식으로 대조한 예시입니다.</p>
+    <button type="button" class="btn-secondary" id="load-example" data-values="{&quot;officialPrice&quot;: &quot;50000&quot;, &quot;isOneHousehold&quot;: &quot;yes&quot;, &quot;includeUrbanAreaTax&quot;: true}">예시로 입력칸 채우기</button>
+    <p class="hint">입력 중인 값이 예시로 바뀝니다. 예시를 불러오면 저장 선택이 해제됩니다.</p>
+  </article>
 
   <article class="guide-article">
     <h2>재산세 계산 과정 이해하기</h2>
@@ -307,6 +322,7 @@
 </footer>
 
 <script src="js/common.js"></script>
+<script src="case-tools.js"></script>
 <script src="js/propertyTaxCalc.js"></script>
 <script src="js/propertyTax.js"></script>
 </body>

@@ -93,12 +93,17 @@
 
   <figure class="example-figure">
     <img src="images/retirement-example.png" alt="근속 3년, 1일 평균임금 97,826원 기준 예상 퇴직금 약 8,800,000원(세전) 계산 예시" width="900" height="480" loading="lazy" />
-    <figcaption>예시 결과 화면 (근속 3년 기준) — 실제 값은 위 계산기에 직접 입력해 확인하세요.</figcaption>
+    <figcaption>예시 결과 화면 (근속 3년 기준) — 아래 계산기에 직접 입력하거나 <a href="#worked-example">단계별 예시</a>를 확인하세요.</figcaption>
   </figure>
 
   <div class="card">
     <div id="rememberedHint" class="remembered-hint">💾 지난번 입력하신 값을 불러왔어요</div>
-    <form id="calcForm">
+    <form id="calcForm" autocomplete="off" data-tool="retirement">
+      <div class="field">
+        <label><input type="checkbox" id="remember-choice" style="width:auto" checked /> 이 브라우저에서 마지막 입력값 기억하기</label>
+        <div class="hint">공용 기기에서는 체크를 해제하세요. <button type="button" id="forget-values">저장값 지우기</button></div>
+        <div role="status" id="storage-status" class="hint"></div>
+      </div>
       <div class="field">
         <label for="startDate">입사일</label>
         <div class="input-wrap">
@@ -205,6 +210,16 @@
     <div id="coupang-bottom-slot"></div>
   </div> -->
 
+
+  <article class="guide-article" id="worked-example" style="scroll-margin-top:100px">
+    <h2>퇴직 전 3개월을 90일로 잡으면 생기는 차이</h2>
+    <p>2023년 1월 1일에 입사해 2025년 12월 31일까지 일했다면 퇴사일 칸에는 2026년 1월 1일을 넣습니다. 10월 31일, 11월 30일, 12월 31일을 합하면 산정 기간은 92일입니다. 재직 기간에는 2024년의 2월 29일이 들어가 총 1,096일이 됩니다.</p>
+    <p>3개월 임금 900만 원과 별도로 반영할 연간 상여 120만 원, 연차수당 0원을 가정합니다. 상여 반영분 30만 원을 더한 930만 원을 92일로 나누면 하루 약 101,087원입니다. 계산기는 중간값을 반올림하기 전에 30 × 1,096 ÷ 365를 곱해 <strong>세전 9,106,135원</strong>을 표시합니다.</p>
+    <p>상여를 임금 총액에 이미 넣었다면 중복 여부를 확인하세요. 제외할 휴직 기간이 있거나 통상임금과 비교해야 한다면 <a href="https://www.moel.go.kr/retirementpayCal.do">고용노동부 퇴직금 계산기</a>에서 해당 조건을 추가로 점검하세요.</p>
+    <p>2026년 12월 21일 계산식으로 대조한 예시입니다.</p>
+    <button type="button" class="btn-secondary" id="load-example" data-values="{&quot;startDate&quot;: &quot;2023-01-01&quot;, &quot;endDate&quot;: &quot;2026-01-01&quot;, &quot;wage3m&quot;: &quot;900&quot;, &quot;bonus&quot;: &quot;120&quot;, &quot;leaveAllowance&quot;: &quot;0&quot;}">예시로 입력칸 채우기</button>
+    <p class="hint">입력 중인 값이 예시로 바뀝니다. 예시를 불러오면 저장 선택이 해제됩니다.</p>
+  </article>
 
   <article class="guide-article">
     <h2>퇴직금 계산 예시와 확인할 점</h2>
@@ -314,6 +329,7 @@
 </footer>
 
 <script src="js/common.js"></script>
+<script src="case-tools.js"></script>
 <script src="js/retirementCalc.js"></script>
 <script src="js/retirement.js"></script>
 </body>
