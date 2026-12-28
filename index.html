@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>생활밀착형 계산기 모음 | 연봉·퇴직금·육아휴직급여·재산세</title>
-<meta name="description" content="연봉과 상여금 두 안을 월별로 비교하고, 퇴직금·육아휴직급여·주택 재산세를 직접 계산해 보세요. 숫자가 달라지는 이유를 입력 예시와 공식 확인처로 안내합니다." />
+<title>생활비 계산기 모음 | 할인·배송비·통신비·연봉·퇴직금·육아휴직급여·재산세</title>
+<meta name="description" content="쿠폰 한도와 무료배송 조건, 추가 데이터 요금을 넣어 결제액을 비교하세요. 연봉 실수령액, 상여금, 퇴직금, 육아휴직급여와 재산세도 예시와 함께 계산할 수 있습니다." />
 <meta name="robots" content="max-image-preview:large" />
 <link rel="canonical" href="https://smilemaskl.github.io/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SmileMaskL의 계산기" />
 <meta property="og:url" content="https://smilemaskl.github.io/" />
-<meta property="og:title" content="생활밀착형 계산기 모음 | 연봉·퇴직금·육아휴직급여·재산세" />
-<meta property="og:description" content="연봉과 상여금 두 안을 월별로 비교하고, 퇴직금·육아휴직급여·주택 재산세를 직접 계산해 보세요. 숫자가 달라지는 이유를 입력 예시와 공식 확인처로 안내합니다." />
+<meta property="og:title" content="생활비 계산기 모음 | 할인·배송비·통신비·연봉·퇴직금·육아휴직급여·재산세" />
+<meta property="og:description" content="쿠폰 한도와 무료배송 조건, 추가 데이터 요금을 넣어 결제액을 비교하세요. 연봉 실수령액, 상여금, 퇴직금, 육아휴직급여와 재산세도 예시와 함께 계산할 수 있습니다." />
 <meta property="og:image" content="https://smilemaskl.github.io/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="생활밀착형 계산기 모음 | 연봉·퇴직금·육아휴직급여·재산세" />
-<meta name="twitter:description" content="연봉과 상여금 두 안을 월별로 비교하고, 퇴직금·육아휴직급여·주택 재산세를 직접 계산해 보세요. 숫자가 달라지는 이유를 입력 예시와 공식 확인처로 안내합니다." />
+<meta name="twitter:title" content="생활비 계산기 모음 | 할인·배송비·통신비·연봉·퇴직금·육아휴직급여·재산세" />
+<meta name="twitter:description" content="쿠폰 한도와 무료배송 조건, 추가 데이터 요금을 넣어 결제액을 비교하세요. 연봉 실수령액, 상여금, 퇴직금, 육아휴직급여와 재산세도 예시와 함께 계산할 수 있습니다." />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,6 +54,8 @@
 </script>
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4674765308814336" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="css/life-cost.css" />
+<script defer src="js/life-cost.js"></script>
 </head>
 <body>
 
@@ -83,6 +85,7 @@
   <div class="hero-inner">
     <h1>생활 속 계산, 한 곳에서 끝내기</h1>
     <p>직접 계산하고, 같은 조건의 예시와 결과를 대조해 보세요.</p>
+    <a href="#life-cost" class="life-jump">무료배송·할인 쿠폰·휴대폰 요금 비교하기 →</a>
   </div>
 </section>
 
@@ -124,6 +127,43 @@
     </a>
   </div>
 
+
+  <section id="life-cost" aria-labelledby="life-title">
+    <h2 id="life-title">생활비 비교 계산기</h2>
+    <p>배송비 3천 원을 아끼려고 4천 원을 더 담으면 1천 원을 더 냅니다. 내 장바구니는 어떨까요?</p>
+    <div class="life-body" hidden>
+      <div role="group" aria-label="비교할 항목" class="life-choices">
+        <button type="button" data-choice="basket" aria-pressed="true">무료배송</button>
+        <button type="button" data-choice="coupon" aria-pressed="false">할인 쿠폰</button>
+        <button type="button" data-choice="mobile" aria-pressed="false">휴대폰 요금</button>
+      </div>
+      <div class="life-grid">
+        <div>
+          <div class="life-fields">
+            <label><span>현재 상품 합계 (원)</span><input inputmode="numeric" autocomplete="off"></label>
+            <label><span>무료배송 기준 (원)</span><input inputmode="numeric" autocomplete="off"></label>
+            <label><span>배송비 (원)</span><input inputmode="numeric" autocomplete="off"></label>
+            <label><span>더 담을 상품값 (원)</span><input inputmode="numeric" autocomplete="off"></label>
+          </div>
+          <button class="life-reset" type="button">예시 금액으로 복원</button>
+        </div>
+        <div class="life-bill">
+          <div class="life-item"><span></span><strong></strong></div>
+          <div class="life-item"><span></span><strong></strong></div>
+          <output aria-live="polite" aria-atomic="true"></output>
+          <p class="life-math"></p>
+        </div>
+      </div>
+      <p class="life-hint"></p>
+    </div>
+    <details>
+      <summary>비교 기준과 계산 예시</summary>
+      <p><b>무료배송</b>　상품이 28,000원이고 무료배송 기준이 30,000원이라면 지금 결제할 때는 배송비를 포함해 31,000원입니다. 4,000원짜리를 추가하면 배송비는 사라져도 최종 금액은 32,000원입니다.</p>
+      <p><b>쿠폰</b>　18,000원의 20%는 3,600원입니다. 최대 할인이 3,200원이면 실제 결제액은 14,800원입니다. 3,000원 쿠폰을 쓸 때보다 200원 적습니다.</p>
+      <p><b>통신비</b>　49,000원 요금제를 34,000원으로 바꾸면 차액은 월 15,000원입니다. 5,000원짜리 데이터를 세 번 사면 같은 금액이고 네 번부터는 더 비쌉니다.</p>
+    </details>
+    <p class="life-social"><a href="https://www.instagram.com/smilemaskl/">Instagram에서 주간 생활비 비교표 보기 →</a></p>
+  </section>
 
   <article class="guide-article" id="money-guide">
     <h2>연봉은 같은데 평소 월급은 왜 25만 원 적을까요?</h2>

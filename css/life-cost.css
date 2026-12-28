@@ -1,0 +1,24 @@
+#life-cost{margin:1.6rem auto 2rem;padding:clamp(16px,4vw,32px);background:var(--card-bg);border:1px solid var(--border);border-radius:18px;scroll-margin-top:90px;word-break:keep-all;overflow-wrap:anywhere;line-height:1.65}
+#life-cost h2{font-size:1.46rem;line-height:1.4;margin:0}
+#life-cost p{font-size:.96rem;margin:.55rem 0}
+#life-cost button,#life-cost input{font:inherit;color:var(--text);min-width:0;border-radius:10px;background:var(--card-bg);border:1px solid var(--border);width:100%;min-height:44px;box-sizing:border-box;padding:.5rem}
+#life-cost button,#life-cost summary{cursor:pointer;font-weight:700}
+#life-cost button:focus-visible,#life-cost input:focus-visible,#life-cost summary:focus-visible{outline:3px solid #4f8ce6;outline-offset:2px}
+#life-cost button[aria-pressed=true]{background:#214dcc;border-color:#214dcc;color:#fff}
+#life-cost .life-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:18px 0;font-size:.93rem}
+#life-cost .life-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+#life-cost .life-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#life-cost label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;margin:0;font-size:.9rem;font-weight:600}
+#life-cost input{text-align:right;font-size:1rem;font-variant-numeric:tabular-nums}
+#life-cost .life-bill{background:#0b2340;color:#fffaf0;padding:18px;border-radius:14px}
+#life-cost .life-item{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:.45rem 0}
+#life-cost .life-item strong{font-size:1.16rem;color:inherit}
+#life-cost .better strong{color:#d1ff75}
+#life-cost output{display:block;font-weight:700;border-top:1px dashed #7396af;margin-top:7px;padding-top:12px;color:#d1ff75;font-size:1.14rem}
+#life-cost .life-math{color:#e3ecfd;font-size:.9rem}
+#life-cost .life-reset{width:auto;text-decoration:underline;text-underline-offset:4px;background:none;border:0;font-size:.87rem}
+#life-cost .life-hint{color:var(--text-sub);font-size:.88rem}
+#life-cost details{padding:14px 0;border-top:1px solid var(--border);margin:14px 0 0}
+.life-jump,#life-cost a{color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.life-jump{display:inline-block;padding:10px 4px 14px;font-size:.98rem;word-break:keep-all}
+@media(max-width:390px){#life-cost .life-choices{font-size:.84rem}#life-cost .life-choices button{padding:6px 2px}#life-cost .life-fields{gap:8px}#life-cost label{font-size:.79rem}}
