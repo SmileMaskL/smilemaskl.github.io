@@ -13,6 +13,7 @@ https://smilemaskl.github.io/emergency-qr/
 https://smilemaskl.github.io/emergency-qr/about.html
 https://smilemaskl.github.io/emergency-qr/guide.html
 https://smilemaskl.github.io/emergency-qr/privacy.html
+https://smilemaskl.github.io/grades.html
 https://smilemaskl.github.io/guide/
 https://smilemaskl.github.io/guide/basic-pension-2026.html
 https://smilemaskl.github.io/guide/car-tax-annual-payment.html
@@ -29,7 +30,9 @@ https://smilemaskl.github.io/guide/unemployment-benefit-2026.html
 https://smilemaskl.github.io/guide/year-end-tax-2027-changes.html
 https://smilemaskl.github.io/guide/year-end-tax-basics.html
 https://smilemaskl.github.io/guide/youth-future-savings.html
+https://smilemaskl.github.io/living.html
 https://smilemaskl.github.io/parental.html
+https://smilemaskl.github.io/parttime.html
 https://smilemaskl.github.io/pay-compare.html
 https://smilemaskl.github.io/pixelbatch/
 https://smilemaskl.github.io/pixelbatch/privacy.html
