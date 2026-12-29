@@ -182,6 +182,7 @@ function indexPage(all) {
 </div></section>
 <main>
   <div class="guide-list">
+    <a class="guide-item" href="/refund.html"><h3>부분 취소 후 카드 환불액 계산하기 →</h3><p>2만 원을 반품했는데 카드에는 1만 2천 원만 취소됐다면? 배송비, 쿠폰과 포인트의 차액을 주문서와 대조해 보세요.</p></a>
     <p style="text-align:left; line-height:1.75; margin:0 0 6px;">계산기는 숫자를 알려주지만, 그 숫자가 어떻게 나왔는지와 내가 무엇을 확인해야 하는지는 알려주지 않습니다. 이 가이드는 직장인과 집주인이 자주 묻는 질문을 법령과 공식 고시를 근거로 정리하고, 사이트의 계산기와 같은 공식으로 계산한 예시 표를 함께 담았습니다. 글마다 작성일과 기준 시점을 표시하고, 기준이 바뀌면 고쳐 씁니다.</p>
 ${Object.entries(groups)
   .map(
@@ -216,6 +217,8 @@ function sitemap(all) {
   };
   const pages = [
     ["/", "index.html"],
+    ["/pay-compare.html", "pay-compare.html"],
+    ["/refund.html", "refund.html"],
     ["/salary.html", "salary.html"],
     ["/retirement.html", "retirement.html"],
     ["/parental.html", "parental.html"],

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부분 취소 환불액 계산기 | 배송비·쿠폰·포인트를 나눠 확인하기</title>
+<meta name="description" content="반품한 상품은 2만 원인데 카드 취소는 왜 1만 2천 원일까요? 결제 전후의 할인, 배송비와 포인트를 나눠 보고 가계부에 남길 금액까지 계산합니다.">
+<link rel="canonical" href="https://smilemaskl.github.io/refund.html">
+<meta property="og:title" content="부분 취소 후 카드에 돌아올 금액은 얼마일까?">
+<meta property="og:description" content="배송비·쿠폰·포인트를 주문서와 대조하는 무료 계산기">
+<meta property="og:type" content="website"><meta property="og:url" content="https://smilemaskl.github.io/refund.html">
+<meta property="og:image" content="https://smilemaskl.github.io/og-image.png">
+<link rel="stylesheet" href="css/refund.css">
+<script defer src="js/refund.js"></script>
+<meta name="google-adsense-account" content="ca-pub-4674765308814336">
+</head>
+<body>
+<header><nav><a href="./">SmileMaskL의 계산기</a><a href="./#life-cost">생활비 비교</a><a href="./guide/">생활 가이드</a></nav></header>
+<main>
+<div class="intro"><span>생활비 계산  /  주문 취소</span><h1>부분 취소 환불액 계산기</h1>
+<p>2만 원짜리 물건을 돌려보냈는데 카드에는 1만 2천 원만 취소됐나요? 나머지 8천 원이 어디로 갔는지 주문서와 대조해 보세요.</p></div>
+<section class="ledger" aria-label="부분 취소 계산">
+<form id="numbers"><h2>주문서에서 옮길 금액</h2>
+<p id="explain">원 단위로 입력하세요. 해당 항목이 없으면 0을 넣으세요. 포인트와 쿠폰을 한 칸에 합치지 마세요.</p>
+<div class="cols"><strong>구분</strong><strong>최초 주문</strong><strong>취소 후</strong></div>
+<div class="cols"><span>상품 금액</span><input inputmode="numeric" aria-label="최초 주문 상품 금액 원" value="50000"><input inputmode="numeric" aria-label="취소 후 상품 금액 원" value="30000"></div>
+<div class="cols"><span>쿠폰 할인</span><input inputmode="numeric" aria-label="최초 주문 쿠폰 할인 원" value="5000"><input inputmode="numeric" aria-label="취소 후 쿠폰 할인 원" value="2000"></div>
+<div class="cols"><span>배송·반품비</span><input inputmode="numeric" aria-label="최초 주문 배송·반품비 원" value="0"><input inputmode="numeric" aria-label="취소 후 배송·반품비 원" value="3000"></div>
+<div class="cols"><span>사용 포인트</span><input inputmode="numeric" aria-label="최초 주문 사용 포인트 원" value="4000"><input inputmode="numeric" aria-label="취소 후 사용 포인트 원" value="2000"></div>
+<p class="note">상품 금액은 할인 전 기준입니다. ‘취소 후 배송비’에는 최종 부담할 배송비와 반품비 중 판매자가 이번 정산에 포함한 금액만 합쳐 넣으세요.</p>
+<div class="buttons"><button type="submit">환불액 계산</button><button type="reset">예시 복원</button></div></form>
+<div id="outcome"><h2>카드 결제 내역과 대조</h2>
+<div role="status" aria-live="polite" aria-atomic="true" id="result">아래 예시에서 계산 과정을 확인할 수 있습니다.</div>
+<small>입력한 금액은 이 페이지에서만 계산합니다. 카드번호나 주문번호는 필요하지 않습니다.</small></div>
+</section>
+<article>
+<h2>2만 원을 반품했는데 1만 2천 원만 취소된 이유</h2>
+<p>셔츠 3만 원과 바지 2만 원을 샀다고 가정해 보겠습니다. 5천 원 쿠폰과 포인트 4천 원을 쓰고 무료배송을 받아 카드로 4만 1천 원을 냈습니다. 이후 바지를 반품했습니다.</p>
+<p>이 예시에서는 주문 금액이 줄어 쿠폰 할인이 2천 원으로 바뀌고 배송비 3천 원이 새로 생깁니다. 남은 셔츠에 적용되는 포인트는 2천 원입니다.</p>
+<table><caption>주문서와 카드 내역 비교</caption><thead><tr><th>항목</th><th>처음</th><th>반품 뒤</th></tr></thead>
+<tbody><tr><th>상품 합계</th><td>50,000원</td><td>30,000원</td></tr><tr><th>쿠폰 할인</th><td>−5,000원</td><td>−2,000원</td></tr><tr><th>배송비</th><td>0원</td><td>+3,000원</td></tr><tr><th>사용 포인트</th><td>−4,000원</td><td>−2,000원</td></tr><tr><th>카드 부담액</th><td>41,000원</td><td>29,000원</td></tr></tbody></table>
+<p>카드에서 취소되는 금액은 <strong>41,000원 − 29,000원 = 12,000원</strong>입니다. 반품한 상품값과의 차이 8천 원은 쿠폰 할인 감소 3천 원, 새 배송비 3천 원, 사용 포인트 감소 2천 원으로 나뉩니다. 포인트 2천 원은 실제로 돌아왔는지 적립 내역에서 따로 확인하세요.</p>
+<h2>포인트는 그대로 쓰고 배송비만 붙었다면</h2>
+<p>예시 복원을 누르고 취소 후 할인액을 5천 원, 취소 후 포인트를 4천 원으로 바꿔 보세요. 반품한 상품값은 똑같이 2만 원이지만 이번에는 배송비 3천 원만 빠져 카드 취소액이 1만 7천 원입니다.</p>
+<h2>가계부에서 두 번 빼지 않으려면</h2>
+<p>처음 지출 4만 1천 원을 그대로 뒀다면 취소액 1만 2천 원을 한 번만 차감합니다. 이미 결제 내역을 최종 지출 2만 9천 원으로 바꿨다면 환불액을 또 빼지 마세요. 카드 승인 전체가 취소된 뒤 다시 결제됐다면 두 전표의 차액을 확인하세요.</p>
+<h2>계산 결과가 실제 환불과 다를 때</h2>
+<ul><li>반품비를 따로 송금했다면 정산에 포함한 배송비에서 제외하세요.</li><li>쿠폰이 복원된 것과 남은 상품에 계속 적용된 할인을 구분하세요. 계산기에는 후자만 넣습니다.</li><li>일부 금액을 계좌나 상품권으로 결제했다면 카드만의 환불액과 계산 결과가 다를 수 있습니다.</li></ul>
+<p>이 계산은 한 가지 결제 수단과 포인트를 함께 쓴 경우의 비교 예시입니다. 판매자별 반품 조건을 추정하지 않습니다. 최종 승인액, 포인트 복원, 쿠폰 반환은 실제 환불 명세에서 확인하세요.</p>
+<p><a href="https://news9368.tistory.com/496">부분 취소와 무료배송 조건을 다룬 글</a> · <a href="https://www.youtube.com/watch?v=P5KMw8_z9YQ">카드값 중복 지출 확인 영상</a></p>
+</article>
+</main><footer><a href="about.html">운영자와 문의</a><a href="privacy.html">개인정보처리방침</a><a href="terms/">이용약관</a></footer>
+</body></html>
