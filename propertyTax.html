@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>재산세 계산기 - 2026년 공시가격 기준</title>
-<meta name="description" content="주택 공시가격만 입력하면 2026년 공정시장가액비율과 1세대1주택 특례세율을 반영한 재산세 예상액을 계산합니다. 계산 예시 포함, 가입 없이 무료." />
+<title>2026 주택 재산세 계산기 | 공시가격·도시지역분에 따른 차이</title>
+<meta name="description" content="주택 공시가격과 1세대 1주택 여부를 입력하세요. 재산세, 지방교육세, 도시지역분을 나눠 보고 두 조건의 차이를 비교할 수 있습니다." />
 <meta name="robots" content="max-image-preview:large" />
 <link rel="canonical" href="https://smilemaskl.github.io/propertyTax.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SmileMaskL의 계산기" />
 <meta property="og:url" content="https://smilemaskl.github.io/propertyTax.html" />
-<meta property="og:title" content="재산세 계산기 - 2026년 공시가격 기준" />
-<meta property="og:description" content="주택 공시가격만 입력하면 2026년 공정시장가액비율과 1세대1주택 특례세율을 반영한 재산세 예상액을 계산합니다. 계산 예시 포함, 가입 없이 무료." />
+<meta property="og:title" content="2026 주택 재산세 계산기 | 공시가격·도시지역분에 따른 차이" />
+<meta property="og:description" content="주택 공시가격과 1세대 1주택 여부를 입력하세요. 재산세, 지방교육세, 도시지역분을 나눠 보고 두 조건의 차이를 비교할 수 있습니다." />
 <meta property="og:image" content="https://smilemaskl.github.io/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="재산세 계산기 - 2026년 공시가격 기준" />
-<meta name="twitter:description" content="주택 공시가격만 입력하면 2026년 공정시장가액비율과 1세대1주택 특례세율을 반영한 재산세 예상액을 계산합니다. 계산 예시 포함, 가입 없이 무료." />
+<meta name="twitter:title" content="2026 주택 재산세 계산기 | 공시가격·도시지역분에 따른 차이" />
+<meta name="twitter:description" content="주택 공시가격과 1세대 1주택 여부를 입력하세요. 재산세, 지방교육세, 도시지역분을 나눠 보고 두 조건의 차이를 비교할 수 있습니다." />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,6 +50,7 @@
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4674765308814336" crossorigin="anonymous"></script>
 <meta name="twitter:image" content="https://smilemaskl.github.io/og-image.png" />
+<link rel="stylesheet" href="/css/compare-results.css">
 </head>
 <body>
 
@@ -127,6 +128,11 @@
 
       <button type="submit" class="submit">재산세 계산하기</button>
     </form>
+    <div class="compare-help">
+      <p><strong>두 조건 비교하기</strong> · 고지서와 차이가 난다면 공시가격을 그대로 두고 도시지역분 포함 여부만 바꿔 계산해 보세요. 어떤 항목에서 차이가 생겼는지 볼 수 있습니다.</p>
+      <p id="compare-note" class="compare-base" role="status" hidden></p>
+      <button type="button" id="compare-reset" hidden>비교 기준 지우기</button>
+    </div>
   </div>
 
   <div id="result" class="card">
@@ -164,6 +170,19 @@
       </tbody>
     </table>
 
+    <section class="compare-panel" aria-labelledby="compare-title">
+      <h3 id="compare-title">고지서 항목별 비교</h3>
+      <p>지금 결과를 기준으로 정한 뒤 입력값을 바꾸고 다시 계산하세요. 비교 기준은 이 탭을 새로고침하면 사라집니다.</p>
+      <button type="button" id="compare-start" disabled>이 결과를 비교 기준으로 정하기</button>
+      <p id="compare-summary" role="status"></p>
+      <div class="compare-wrap">
+        <table id="compare-table" hidden aria-labelledby="compare-title">
+          <thead><tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">이번 계산</th><th scope="col">차이</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p>공시가격과 도시지역분을 함께 바꾸면 두 조건의 영향이 섞입니다. 하나씩 바꿔 계산하고 실제 적용 여부는 해당 지자체에 확인하세요.</p>
+    </section>
     <div class="share-row">
       <button type="button" class="btn-secondary" onclick="shareCurrentPage('제 예상 재산세를 계산해봤어요! 무료 계산기로 확인해보세요 🏠')">🔗 공유하기</button>
       <button type="button" class="btn-secondary" onclick="printPage()">🖨️ 인쇄/저장</button>
@@ -301,5 +320,6 @@
 <script src="case-tools.js"></script>
 <script src="js/propertyTaxCalc.js"></script>
 <script src="js/propertyTax.js"></script>
+<script src="/js/compare-results.js"></script>
 </body>
 </html>

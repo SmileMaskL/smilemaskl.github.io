@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>육아휴직급여 계산기 - 2026년 개정 기준</title>
-<meta name="description" content="통상임금과 육아휴직 개월수를 입력하면 2026년 개정 기준의 월별·총 예상 육아휴직급여를 계산합니다. 계산 예시와 신청 유의점 포함, 가입 없이 무료." />
+<title>육아휴직급여 계산기 | 2026년 월별 지급액과 기간별 총액 비교</title>
+<meta name="description" content="통상임금을 넣고 육아휴직 6개월과 8개월의 예상 총액을 비교하세요. 일반 육아휴직 첫 12개월의 월별 계산 내역과 신청 전 확인사항을 제공합니다." />
 <meta name="robots" content="max-image-preview:large" />
 <link rel="canonical" href="https://smilemaskl.github.io/parental.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SmileMaskL의 계산기" />
 <meta property="og:url" content="https://smilemaskl.github.io/parental.html" />
-<meta property="og:title" content="육아휴직급여 계산기 - 2026년 개정 기준" />
-<meta property="og:description" content="통상임금과 육아휴직 개월수를 입력하면 2026년 개정 기준의 월별·총 예상 육아휴직급여를 계산합니다. 계산 예시와 신청 유의점 포함, 가입 없이 무료." />
+<meta property="og:title" content="육아휴직급여 계산기 | 2026년 월별 지급액과 기간별 총액 비교" />
+<meta property="og:description" content="통상임금을 넣고 육아휴직 6개월과 8개월의 예상 총액을 비교하세요. 일반 육아휴직 첫 12개월의 월별 계산 내역과 신청 전 확인사항을 제공합니다." />
 <meta property="og:image" content="https://smilemaskl.github.io/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="육아휴직급여 계산기 - 2026년 개정 기준" />
-<meta name="twitter:description" content="통상임금과 육아휴직 개월수를 입력하면 2026년 개정 기준의 월별·총 예상 육아휴직급여를 계산합니다. 계산 예시와 신청 유의점 포함, 가입 없이 무료." />
+<meta name="twitter:title" content="육아휴직급여 계산기 | 2026년 월별 지급액과 기간별 총액 비교" />
+<meta name="twitter:description" content="통상임금을 넣고 육아휴직 6개월과 8개월의 예상 총액을 비교하세요. 일반 육아휴직 첫 12개월의 월별 계산 내역과 신청 전 확인사항을 제공합니다." />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,6 +50,7 @@
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4674765308814336" crossorigin="anonymous"></script>
 <meta name="twitter:image" content="https://smilemaskl.github.io/og-image.png" />
+<link rel="stylesheet" href="/css/compare-results.css">
 </head>
 <body>
 
@@ -129,6 +130,11 @@
 
       <button type="submit" class="submit">육아휴직급여 계산하기</button>
     </form>
+    <div class="compare-help">
+      <p><strong>두 조건 비교하기</strong> · 같은 통상임금으로 6개월과 8개월을 차례로 계산하면 휴직을 두 달 연장할 때 늘어나는 예상 수령액을 볼 수 있습니다.</p>
+      <p id="compare-note" class="compare-base" role="status" hidden></p>
+      <button type="button" id="compare-reset" hidden>비교 기준 지우기</button>
+    </div>
   </div>
 
   <div id="result" class="card">
@@ -142,6 +148,19 @@
       <tbody id="monthlyBody"></tbody>
     </table>
 
+    <section class="compare-panel" aria-labelledby="compare-title">
+      <h3 id="compare-title">휴직 기간별 수령액 비교</h3>
+      <p>지금 결과를 기준으로 정한 뒤 입력값을 바꾸고 다시 계산하세요. 비교 기준은 이 탭을 새로고침하면 사라집니다.</p>
+      <button type="button" id="compare-start" disabled>이 결과를 비교 기준으로 정하기</button>
+      <p id="compare-summary" role="status"></p>
+      <div class="compare-wrap">
+        <table id="compare-table" hidden aria-labelledby="compare-title">
+          <thead><tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">이번 계산</th><th scope="col">차이</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p>통상임금을 같게 두면 휴직 기간이 달라질 때 늘어나는 금액만 볼 수 있습니다. 월별 내역은 위 표에서 확인하세요.</p>
+    </section>
     <div class="share-row">
       <button type="button" class="btn-secondary" onclick="shareCurrentPage('제 육아휴직급여 예상 수령액을 계산해봤어요! 무료 계산기로 확인해보세요 👶')">🔗 공유하기</button>
       <button type="button" class="btn-secondary" onclick="printPage()">🖨️ 인쇄/저장</button>
@@ -283,5 +302,6 @@
 <script src="case-tools.js"></script>
 <script src="js/parentalLeaveCalc.js"></script>
 <script src="js/parental.js"></script>
+<script src="/js/compare-results.js"></script>
 </body>
 </html>

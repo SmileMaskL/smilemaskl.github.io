@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>퇴직금 계산기 - 근로기준법 평균임금 기준</title>
-<meta name="description" content="입사일·퇴사일과 최근 3개월 급여만 입력하면 근로기준법 평균임금 방식으로 예상 퇴직금을 계산합니다. 계산 예시와 유의점 포함, 가입 없이 무료." />
+<title>퇴직금 계산기 | 입사일·퇴사일로 재직일수와 3개월 평균임금 비교</title>
+<meta name="description" content="퇴직 전 3개월이 꼭 90일일까요? 입사일, 퇴사일, 임금과 상여금을 입력해 재직일수와 하루 평균임금, 예상 퇴직금 차이를 확인하세요." />
 <meta name="robots" content="max-image-preview:large" />
 <link rel="canonical" href="https://smilemaskl.github.io/retirement.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SmileMaskL의 계산기" />
 <meta property="og:url" content="https://smilemaskl.github.io/retirement.html" />
-<meta property="og:title" content="퇴직금 계산기 - 근로기준법 평균임금 기준" />
-<meta property="og:description" content="입사일·퇴사일과 최근 3개월 급여만 입력하면 근로기준법 평균임금 방식으로 예상 퇴직금을 계산합니다. 계산 예시와 유의점 포함, 가입 없이 무료." />
+<meta property="og:title" content="퇴직금 계산기 | 입사일·퇴사일로 재직일수와 3개월 평균임금 비교" />
+<meta property="og:description" content="퇴직 전 3개월이 꼭 90일일까요? 입사일, 퇴사일, 임금과 상여금을 입력해 재직일수와 하루 평균임금, 예상 퇴직금 차이를 확인하세요." />
 <meta property="og:image" content="https://smilemaskl.github.io/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="퇴직금 계산기 - 근로기준법 평균임금 기준" />
-<meta name="twitter:description" content="입사일·퇴사일과 최근 3개월 급여만 입력하면 근로기준법 평균임금 방식으로 예상 퇴직금을 계산합니다. 계산 예시와 유의점 포함, 가입 없이 무료." />
+<meta name="twitter:title" content="퇴직금 계산기 | 입사일·퇴사일로 재직일수와 3개월 평균임금 비교" />
+<meta name="twitter:description" content="퇴직 전 3개월이 꼭 90일일까요? 입사일, 퇴사일, 임금과 상여금을 입력해 재직일수와 하루 평균임금, 예상 퇴직금 차이를 확인하세요." />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,6 +50,7 @@
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4674765308814336" crossorigin="anonymous"></script>
 <meta name="twitter:image" content="https://smilemaskl.github.io/og-image.png" />
+<link rel="stylesheet" href="/css/compare-results.css">
 </head>
 <body>
 
@@ -141,6 +142,11 @@
 
       <button type="submit" class="submit">퇴직금 계산하기</button>
     </form>
+    <div class="compare-help">
+      <p><strong>두 조건 비교하기</strong> · 퇴사일이 바뀌면 산정기간의 일수와 그 기간에 받은 임금이 함께 바뀔 수 있습니다. 기준을 정한 뒤 다른 퇴사일과 그 날짜에 맞춘 3개월 임금으로 다시 계산해 보세요.</p>
+      <p id="compare-note" class="compare-base" role="status" hidden></p>
+      <button type="button" id="compare-reset" hidden>비교 기준 지우기</button>
+    </div>
   </div>
 
   <div id="result" class="card">
@@ -168,6 +174,19 @@
       </tbody>
     </table>
 
+    <section class="compare-panel" aria-labelledby="compare-title">
+      <h3 id="compare-title">퇴사일에 따른 금액 비교</h3>
+      <p>지금 결과를 기준으로 정한 뒤 입력값을 바꾸고 다시 계산하세요. 비교 기준은 이 탭을 새로고침하면 사라집니다.</p>
+      <button type="button" id="compare-start" disabled>이 결과를 비교 기준으로 정하기</button>
+      <p id="compare-summary" role="status"></p>
+      <div class="compare-wrap">
+        <table id="compare-table" hidden aria-labelledby="compare-title">
+          <thead><tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">이번 계산</th><th scope="col">차이</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p>실제 급여 자료로 기간을 다시 맞춘 뒤 비교하세요. 재직일수와 평균임금의 영향이 함께 나타납니다. 지급 요건을 충족하지 않는 경우 표의 값은 계산 예시입니다.</p>
+    </section>
     <div class="share-row">
       <button type="button" class="btn-secondary" onclick="shareCurrentPage('제 예상 퇴직금을 계산해봤어요! 무료 계산기로 확인해보세요 🎁')">🔗 공유하기</button>
       <button type="button" class="btn-secondary" onclick="printPage()">🖨️ 인쇄/저장</button>
@@ -308,5 +327,6 @@
 <script src="case-tools.js"></script>
 <script src="js/retirementCalc.js"></script>
 <script src="js/retirement.js"></script>
+<script src="/js/compare-results.js"></script>
 </body>
 </html>

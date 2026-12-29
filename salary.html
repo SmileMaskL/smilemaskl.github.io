@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>연봉 실수령액 계산기 - 2026년 4대보험/세금 반영</title>
-<meta name="description" content="연봉을 입력하면 국민연금·건강보험·고용보험·소득세를 제외한 2026년 기준 월 실수령액을 바로 계산합니다. 부양가족·비과세 항목 반영, 가입 없이 무료." />
+<title>2026 연봉 실수령액 계산기 | 세전·세후 월급과 공제액 비교</title>
+<meta name="description" content="연봉 4,200만 원이면 한 달에 얼마를 받을까요? 부양가족 수와 비과세 수당을 바꿔 월 실수령액과 공제액의 차이를 바로 비교하세요." />
 <meta name="robots" content="max-image-preview:large" />
 <link rel="canonical" href="https://smilemaskl.github.io/salary.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SmileMaskL의 계산기" />
 <meta property="og:url" content="https://smilemaskl.github.io/salary.html" />
-<meta property="og:title" content="연봉 실수령액 계산기 - 2026년 4대보험/세금 반영" />
-<meta property="og:description" content="연봉을 입력하면 국민연금·건강보험·고용보험·소득세를 제외한 2026년 기준 월 실수령액을 바로 계산합니다. 부양가족·비과세 항목 반영, 가입 없이 무료." />
+<meta property="og:title" content="2026 연봉 실수령액 계산기 | 세전·세후 월급과 공제액 비교" />
+<meta property="og:description" content="연봉 4,200만 원이면 한 달에 얼마를 받을까요? 부양가족 수와 비과세 수당을 바꿔 월 실수령액과 공제액의 차이를 바로 비교하세요." />
 <meta property="og:image" content="https://smilemaskl.github.io/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="연봉 실수령액 계산기 - 2026년 4대보험/세금 반영" />
-<meta name="twitter:description" content="연봉을 입력하면 국민연금·건강보험·고용보험·소득세를 제외한 2026년 기준 월 실수령액을 바로 계산합니다. 부양가족·비과세 항목 반영, 가입 없이 무료." />
+<meta name="twitter:title" content="2026 연봉 실수령액 계산기 | 세전·세후 월급과 공제액 비교" />
+<meta name="twitter:description" content="연봉 4,200만 원이면 한 달에 얼마를 받을까요? 부양가족 수와 비과세 수당을 바꿔 월 실수령액과 공제액의 차이를 바로 비교하세요." />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,6 +50,7 @@
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4674765308814336" crossorigin="anonymous"></script>
 <meta name="twitter:image" content="https://smilemaskl.github.io/og-image.png" />
+<link rel="stylesheet" href="/css/compare-results.css">
 </head>
 <body>
 
@@ -135,6 +136,11 @@
 
       <button type="submit" class="submit">실수령액 계산하기</button>
     </form>
+    <div class="compare-help">
+      <p><strong>두 조건 비교하기</strong> · 연봉 4,200만 원을 먼저 계산하고 4,500만 원으로 바꿔 보세요. 연봉 인상액을 12로 나눈 금액과 실제 월 실수령액 증가분이 얼마나 다른지 공제액과 함께 볼 수 있습니다.</p>
+      <p id="compare-note" class="compare-base" role="status" hidden></p>
+      <button type="button" id="compare-reset" hidden>비교 기준 지우기</button>
+    </div>
   </div>
 
   <div id="result" class="card">
@@ -191,6 +197,19 @@
       </tbody>
     </table>
 
+    <section class="compare-panel" aria-labelledby="compare-title">
+      <h3 id="compare-title">월 실수령액과 공제액 비교</h3>
+      <p>지금 결과를 기준으로 정한 뒤 입력값을 바꾸고 다시 계산하세요. 비교 기준은 이 탭을 새로고침하면 사라집니다.</p>
+      <button type="button" id="compare-start" disabled>이 결과를 비교 기준으로 정하기</button>
+      <p id="compare-summary" role="status"></p>
+      <div class="compare-wrap">
+        <table id="compare-table" hidden aria-labelledby="compare-title">
+          <thead><tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">이번 계산</th><th scope="col">차이</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p>세전 월급의 증가분에서 공제액 증가분을 빼면 월 실수령액 차이를 확인할 수 있습니다. 반올림 때문에 항목 합계와 차이가 날 수 있습니다.</p>
+    </section>
     <div class="share-row">
       <button type="button" class="btn-secondary" onclick="shareCurrentPage('제 연봉 실수령액을 계산해봤어요! 무료 계산기로 확인해보세요 💰')">🔗 공유하기</button>
       <button type="button" class="btn-secondary" onclick="printPage()">🖨️ 인쇄/저장</button>
@@ -335,5 +354,6 @@
 <script src="case-tools.js"></script>
 <script src="js/calc.js"></script>
 <script src="js/salary.js"></script>
+<script src="/js/compare-results.js"></script>
 </body>
 </html>
