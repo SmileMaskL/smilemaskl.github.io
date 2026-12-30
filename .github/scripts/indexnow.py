@@ -79,7 +79,7 @@ class Check(HTMLParser):
         a = dict(attrs)
         if tag == "link" and a.get("rel") == "canonical":
             self.canonical.append(a.get("href"))
-        if tag == "meta" and a.get("name", "").lower() in ("robots", "bingbot", "yeti"):
+        if tag == "meta" and a.get("name", "").lower() in ("robots", "googlebot", "bingbot", "yeti"):
             self.robots.append(a.get("content", ""))
 
 
@@ -126,9 +126,32 @@ def after_previous():
     return max(days + [date(2026, 12, 29)])
 
 
+def check_inventory(values):
+    paths = read(BASE+"sitemap-pages.txt")[1].decode("utf-8-sig").splitlines()
+    if len(paths) != len(values) or set(paths) != set(values):
+        raise ValueError("text and XML sitemap URLs differ")
+    robots = read(BASE+"robots.txt")[1].decode("utf-8-sig")
+    advertised = set(re.findall(r"(?im)^sitemap:[ \t]*(\S+)", robots))
+    if not {BASE+"sitemap-pages.txt", BASE+"sitemap-index.xml", *MAPS} <= advertised:
+        raise ValueError("sitemap missing from robots")
+    def check_one(address):
+        try:
+            return public(address)
+        except (OSError, ValueError):
+            return False
+    with ThreadPoolExecutor(4) as pool:
+        failures = [v for v, ok in zip(values, pool.map(check_one, values)) if not ok]
+    for url in failures:
+        print("CHECK_VISIBILITY_OR_CANONICAL", url)
+    if failures:
+        raise ValueError("visibility")
+    print("INVENTORY_VERIFIED", len(values))
+
+
 def main():
     values = discover()
     print("SITEMAPS", len(MAPS), "PUBLIC_PATHS", len(values))
+    check_inventory(values)
     if (os.environ.get("GITHUB_EVENT_NAME") != "schedule"
             or os.environ.get("GITHUB_REPOSITORY") != "SmileMaskL/smilemaskl.github.io"
             or os.environ.get("GITHUB_REF") != "refs/heads/main"):

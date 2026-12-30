@@ -56,6 +56,8 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4674765308814336" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="css/life-cost.css" />
 <script defer src="js/life-cost.js"></script>
+  <link rel="stylesheet" href="/css/everyday-check.css">
+  <script defer src="/js/everyday-check.js"></script>
 </head>
 <body>
 
@@ -90,6 +92,7 @@
 </section>
 
 <main>
+    <p class="sm-link"><a href="#leave-time">막차가 자정을 넘긴다면? 전날 출발 시각 계산하기</a></p>
 
 
 
@@ -121,6 +124,22 @@
   </div>
 
 
+  <section id="leave-time" class="sm-use" aria-labelledby="leave-title">
+    <h2 id="leave-title">몇 시에 나가야 할까? 출발 시각 계산기</h2>
+    <p>막차나 약속에 맞춰 나갈 시간을 거꾸로 계산합니다. 이동이 늦어질 때와 평소를 나란히 비교해 보세요.</p>
+    <form id="leave-by" autocomplete="off">
+      <div class="sm-fields">
+        <label>약속·탑승 시각<input id="arrive-by" type="time" value="00:42" required></label>
+        <label>이동 시간(분)<input id="travel-by" type="number" min="0" max="720" step="1" value="22" required></label>
+        <label>미리 도착할 여유(분)<input id="margin-by" type="number" min="0" max="180" step="1" value="10" required></label>
+        <label>지연될 경우 추가 시간(분)<input id="delay-by" type="number" min="0" max="300" step="1" value="13" required></label>
+      </div>
+      <button type="submit">출발 시각 확인</button><button class="sm-clear" type="button" id="leave-reset">예시로 되돌리기</button>
+    </form>
+    <p role="status" id="leave-result"></p><p id="leave-steps"></p>
+    <p>예시 시각은 실제 운행표가 아닙니다. 승강장까지 걷는 시간과 환승 시간도 이동 시간에 넣으세요.</p>
+    <a href="https://news9368.tistory.com/514">자정을 넘길 때 시각을 계산하는 예시 읽기</a>
+  </section>
   <section id="life-cost" aria-labelledby="life-title">
     <h2 id="life-title">생활비 비교 계산기</h2>
     <p>배송비 3천 원을 아끼려고 4천 원을 더 담으면 1천 원을 더 냅니다. 내 장바구니는 어떨까요?</p>

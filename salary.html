@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026 연봉 실수령액 계산기 | 세전·세후 월급과 공제액 비교</title>
-<meta name="description" content="연봉 4,200만 원이면 한 달에 얼마를 받을까요? 부양가족 수와 비과세 수당을 바꿔 월 실수령액과 공제액의 차이를 바로 비교하세요." />
+<title>연봉 실수령액 계산기 | 급여명세서와 세후 월급 차이 비교 (2026 기준)</title>
+<meta name="description" content="연봉으로 계산한 한 달 실수령액과 급여명세서가 다르다면 지급총액 차이와 공제액 차이를 따로 확인해 보세요. 비과세 수당과 부양가족 수도 바꿔 볼 수 있습니다." />
 <meta name="robots" content="max-image-preview:large" />
 <link rel="canonical" href="https://smilemaskl.github.io/salary.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SmileMaskL의 계산기" />
 <meta property="og:url" content="https://smilemaskl.github.io/salary.html" />
-<meta property="og:title" content="2026 연봉 실수령액 계산기 | 세전·세후 월급과 공제액 비교" />
-<meta property="og:description" content="연봉 4,200만 원이면 한 달에 얼마를 받을까요? 부양가족 수와 비과세 수당을 바꿔 월 실수령액과 공제액의 차이를 바로 비교하세요." />
+<meta property="og:title" content="연봉 실수령액 계산기 | 급여명세서와 세후 월급 차이 비교 (2026 기준)" />
+<meta property="og:description" content="연봉으로 계산한 한 달 실수령액과 급여명세서가 다르다면 지급총액 차이와 공제액 차이를 따로 확인해 보세요. 비과세 수당과 부양가족 수도 바꿔 볼 수 있습니다." />
 <meta property="og:image" content="https://smilemaskl.github.io/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="2026 연봉 실수령액 계산기 | 세전·세후 월급과 공제액 비교" />
-<meta name="twitter:description" content="연봉 4,200만 원이면 한 달에 얼마를 받을까요? 부양가족 수와 비과세 수당을 바꿔 월 실수령액과 공제액의 차이를 바로 비교하세요." />
+<meta name="twitter:title" content="연봉 실수령액 계산기 | 급여명세서와 세후 월급 차이 비교 (2026 기준)" />
+<meta name="twitter:description" content="연봉으로 계산한 한 달 실수령액과 급여명세서가 다르다면 지급총액 차이와 공제액 차이를 따로 확인해 보세요. 비과세 수당과 부양가족 수도 바꿔 볼 수 있습니다." />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,6 +51,8 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4674765308814336" crossorigin="anonymous"></script>
 <meta name="twitter:image" content="https://smilemaskl.github.io/og-image.png" />
 <link rel="stylesheet" href="/css/compare-results.css">
+  <link rel="stylesheet" href="/css/everyday-check.css">
+  <script defer src="/js/everyday-check.js"></script>
 </head>
 <body>
 
@@ -90,6 +92,7 @@
     <span class="pulse-dot"></span> 요율 자료에 기록된 마지막 확인일 <span class="js-last-verified">확인 중...</span>
   </div>
 
+  <p class="sm-link"><a href="#calcForm">계산기로 바로 가기</a> · 계산을 마치면 급여명세서와 비교할 수 있습니다.</p>
   <figure class="example-figure">
     <img src="images/salary-example.png" alt="연봉 4,000만원 입력 시 예상 월 실수령액 약 2,970,000원, 국민연금·건강보험·고용보험·소득세 공제 내역 예시" width="900" height="480" loading="lazy" />
     <figcaption>예시 결과 화면 (연봉 4,000만원 기준) — 아래 계산기에 직접 입력하거나 <a href="#worked-example">단계별 예시</a>를 확인하세요.</figcaption>
@@ -197,6 +200,26 @@
       </tbody>
     </table>
 
+    <section class="sm-use" id="actual-note" aria-labelledby="actual-title">
+      <h2 id="actual-title">급여명세서와 얼마나 다를까요?</h2>
+      <p>같은 달의 비과세 수당을 포함한 지급총액과 공제 후 실수령액을 입력하세요. 실제 금액에서 계산값을 뺍니다. 차감액은 지급총액에서 실수령액을 뺀 값입니다.</p>
+      <form id="actual-vs-plan" data-kind="salary" autocomplete="off">
+        <div class="sm-fields">
+          <label>같은 달 지급총액(원)<input id="actual-gross" inputmode="numeric" maxlength="18" required></label>
+          <label>같은 달 실수령액(원)<input id="actual-value" inputmode="numeric" maxlength="18" required></label>
+        </div>
+        <button type="submit">차이 확인</button><button type="button" class="sm-clear" id="clear-actual">비교 금액 지우기</button>
+        <p role="status" id="actual-result"></p>
+      </form>
+      <p>비교 금액은 이 화면에서만 계산합니다. 이름이나 회사명은 입력하지 마세요. 이 비교만으로 정산 오류를 판단할 수는 없습니다.</p>
+      <details>
+        <summary>다음 확인일을 내 달력에 추가하기</summary>
+        <p>금액 없이 확인 날짜와 계산기 주소만 담은 달력 파일을 만듭니다. 예약 알림은 사용 중인 달력에서 설정하세요.</p>
+        <label>다시 확인할 날<input type="date" id="again-date" required></label>
+        <button type="button" id="revisit">달력 파일 받기 (.ics)</button>
+        <p role="status" id="date-note"></p>
+      </details>
+    </section>
     <section class="compare-panel" aria-labelledby="compare-title">
       <h3 id="compare-title">월 실수령액과 공제액 비교</h3>
       <p>지금 결과를 기준으로 정한 뒤 입력값을 바꾸고 다시 계산하세요. 비교 기준은 이 탭을 새로고침하면 사라집니다.</p>
