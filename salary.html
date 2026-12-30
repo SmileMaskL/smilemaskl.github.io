@@ -53,6 +53,7 @@
 <link rel="stylesheet" href="/css/compare-results.css">
   <link rel="stylesheet" href="/css/everyday-check.css">
   <script defer src="/js/everyday-check.js"></script>
+<script defer src="/js/check-month.js"></script>
 </head>
 <body>
 
@@ -92,7 +93,7 @@
     <span class="pulse-dot"></span> 요율 자료에 기록된 마지막 확인일 <span class="js-last-verified">확인 중...</span>
   </div>
 
-  <p class="sm-link"><a href="#calcForm">계산기로 바로 가기</a> · 계산을 마치면 급여명세서와 비교할 수 있습니다.</p>
+  <p class="sm-link"><a href="#calcForm">계산기로 바로 가기</a> · <a href="#monthly-check">두 달 급여명세서 바로 비교</a></p>
   <figure class="example-figure">
     <img src="images/salary-example.png" alt="연봉 4,000만원 입력 시 예상 월 실수령액 약 2,970,000원, 국민연금·건강보험·고용보험·소득세 공제 내역 예시" width="900" height="480" loading="lazy" />
     <figcaption>예시 결과 화면 (연봉 4,000만원 기준) — 아래 계산기에 직접 입력하거나 <a href="#worked-example">단계별 예시</a>를 확인하세요.</figcaption>
@@ -251,6 +252,28 @@
 
 
 
+
+  <section id="monthly-check" class="sm-use" aria-labelledby="month-heading" style="scroll-margin-top:100px">
+    <h2 id="month-heading">이번 달 월급이 왜 줄었을까요?</h2>
+    <p>급여명세서 두 장에서 지급총액과 실수령액만 옮겨 적으세요. 연봉을 입력하지 않아도 지난달보다 지급이 줄었는지, 차감이 늘었는지 비교할 수 있습니다.</p>
+    <div class="sm-fields">
+      <label>지난달 지급총액(원)<input inputmode="numeric" maxlength="18" autocomplete="off"></label>
+      <label>지난달 실수령액(원)<input inputmode="numeric" maxlength="18" autocomplete="off"></label>
+    </div>
+    <div class="sm-fields">
+      <label>이번 달 지급총액(원)<input inputmode="numeric" maxlength="18" autocomplete="off"></label>
+      <label>이번 달 실수령액(원)<input inputmode="numeric" maxlength="18" autocomplete="off"></label>
+    </div>
+    <button type="button" id="month-run">지난달과 비교하기</button>
+    <button type="button" id="month-clear" class="sm-clear">네 칸 지우기</button>
+    <p id="month-note" role="status" aria-live="polite"></p>
+    <details><summary>비교 방법과 예외</summary>
+      <p>이번 달에서 지난달을 뺀 값입니다. 차감액은 지급총액에서 실수령액을 뺀 차이입니다. 지급총액이 같은데 실수령액이 줄었다면 차감액이 커졌다는 뜻입니다. 공제 내역의 어떤 항목이 달라졌는지 두 명세서를 나란히 놓고 확인해 보세요.</p>
+      <p>급여 외 입금이 섞인 통장 내역은 피하세요. 두 달의 산정 기간과 일시 정산이 다를 수 있습니다. 이 비교만으로 공제 오류를 판단할 수 없습니다. 음수로 표시된 급여명세서는 이 도구로 비교할 수 없습니다.</p>
+    </details>
+    <p>이 비교 도구는 네 입력값을 저장하거나 주소에 넣지 않습니다. 이름이나 회사 정보는 필요 없습니다. 다음 급여일에는 <a href="#monthly-check">두 달 비교 위치</a>를 즐겨찾기에서 다시 열어 보세요.</p>
+    <noscript>이 비교에는 브라우저의 자바스크립트가 필요합니다.</noscript>
+  </section>
 
   <article class="guide-article" id="worked-example" style="scroll-margin-top:100px">
     <h2>계산기와 급여명세서가 다르면 어디부터 볼까요?</h2>
